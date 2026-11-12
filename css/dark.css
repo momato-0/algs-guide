@@ -25,9 +25,8 @@
 [data-theme="dark"] .big-line.offset{background:var(--paper);color:var(--ink)}
 [data-theme="dark"] .btn-pill{color:var(--ink);box-shadow:4px 4px 0 var(--night-shadow)}
 [data-theme="dark"] .btn-pill:hover{box-shadow:1px 1px 0 var(--night-shadow)}
-[data-theme="dark"] .hero-art .sun{stroke:var(--paper)}
-[data-theme="dark"] .hero-art .ray{stroke:var(--paper)}
-[data-theme="dark"] .speech{color:var(--ink)}
+[data-theme="dark"] .ring-art .r-out,[data-theme="dark"] .ring-art .r-mid,[data-theme="dark"] .ring-art .r-path{stroke:var(--paper)}
+[data-theme="dark"] .ring-art .sq-ink{fill:var(--ink);stroke:var(--paper)}
 
 /* ガイド：地は今までの深緑のまま（ページの地より少し明るいので、段がついて見える） */
 [data-theme="dark"] .guide-section{background:var(--ink)}

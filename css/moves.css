@@ -1,0 +1,114 @@
+/* 02「中ムーブ vs 外ムーブ」の見た目。全部 #moves の中だけに効く
+   青い帯に、ななめのカードを2枚向かい合わせて、真ん中に VS */
+/* 地は青。帯の上にじかに置く字はクリーム、カードの中は深緑の字 */
+#moves{position:relative;padding:100px 7vw 120px;background:#2d61ae;color:var(--paper)}
+#moves .moves-in{max-width:1180px;margin:0 auto}
+#moves :focus-visible{outline-color:var(--paper)}
+#moves .move-card :focus-visible{outline-color:var(--ink)}
+
+/* 見出し：01 と同じ「番号＋見出し」の組み方 */
+#moves .moves-head{display:grid;grid-template-columns:145px 1fr;gap:20px;align-items:start;margin-bottom:56px}
+#moves .moves-num{padding-top:.04em;font-family:var(--f-head);font-size:clamp(4.4rem,6.26vw,6.3rem);line-height:.85}
+#moves h2{margin:0;font-family:var(--f-head);font-size:clamp(2.4rem,2.4vw + 33px,4.5rem);font-weight:400;line-height:1.15;letter-spacing:-.04em}
+#moves h2 .nw{white-space:nowrap}
+#moves h2 .vs-word{margin-inline:.1em;font-family:var(--f-num);font-size:.62em;font-weight:700;letter-spacing:0}
+#moves h2 .ask{display:inline-block;margin-top:.15em;font-size:.62em;color:var(--yellow);
+  text-shadow:-2px -2px 0 var(--ink),2px -2px 0 var(--ink),-2px 2px 0 var(--ink),2px 2px 0 var(--ink),0 -2px 0 var(--ink),0 2px 0 var(--ink),-2px 0 0 var(--ink),2px 0 0 var(--ink);rotate:-2deg}
+
+/* 2枚のカードと VS */
+#moves .moves-cards{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+/* 紺の地では深緑の影が見えないので、ふちと影はクリーム寄りに */
+#moves .move-card{position:relative;padding:26px 28px 28px;color:var(--ink);border:3px solid var(--paper);border-radius:24px 18px 28px 20px;box-shadow:6px 6px 0 rgba(246,240,228,.28)}
+#moves .move-card.zone{background:var(--blue);rotate:-2deg}
+#moves .move-card.edge{margin-top:28px;background:#ff8c7a;rotate:2deg;border-radius:19px 26px 21px 27px}
+#moves .vs-badge{position:absolute;left:50%;top:44%;z-index:2;translate:-50% -50%;width:84px;height:84px;display:grid;place-items:center;border:3px solid var(--paper);border-radius:52% 48% 50% 47%;background:var(--ink);color:var(--paper);font-family:var(--f-num);font-size:28px;font-weight:700;rotate:-8deg}
+
+#moves .mv-tag{display:inline-block;margin:0 0 12px;padding:3px 12px;border:2px solid var(--ink);border-radius:999px;background:var(--white);font-size:13px;font-weight:800}
+#moves .move-card h3{display:flex;align-items:baseline;gap:.4em;margin:0 0 16px;font-family:var(--f-head);font-size:clamp(1.9rem,2.6vw,2.6rem);font-weight:400;line-height:1.15;letter-spacing:-.04em}
+#moves .move-card h3 small{font-family:var(--f-num);font-size:.45em;font-weight:700;letter-spacing:.08em}
+
+/* 動き方：アイコン → アイコン → アイコン */
+#moves .mv-box{padding:14px 16px 12px;border:2px solid var(--ink);border-radius:16px 12px 18px 13px;background:var(--white)}
+#moves .mv-meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;font-size:13px;font-weight:800}
+#moves .mv-nick{padding:1px 8px;border:1.5px solid var(--ink);border-radius:6px}
+#moves .mv-rate b{color:var(--coral-ink);letter-spacing:.05em}
+#moves .mv-flow{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin:14px 0 10px;padding:0;list-style:none}
+#moves .mv-flow li{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px;font-weight:800;line-height:1.4;text-align:center;word-break:auto-phrase}
+#moves .mv-flow li + li::before{content:"→";position:absolute;left:-14px;top:14px;font-size:18px;font-weight:700}
+#moves .mv-flow svg{width:44px;height:44px;fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#moves .mv-flow svg .fill{fill:var(--coral)}
+#moves .mv-note{margin:0;padding:6px 10px;border-radius:8px;background:var(--paper);font-size:13px;font-weight:700;line-height:1.6;text-align:center}
+
+/* 特徴とレジェンド */
+#moves .mv-points{display:grid;gap:8px;margin:16px 0 0}
+#moves .mv-points div{display:grid;grid-template-columns:auto 1fr;gap:8px;align-items:baseline}
+#moves .mv-points dt{padding:1px 8px;border-radius:6px;background:var(--ink);color:var(--paper);font-size:12px;font-weight:800;white-space:nowrap}
+#moves .mv-points dd{margin:0;font-size:14px;font-weight:700;line-height:1.7}
+
+@media (max-width:900px){
+  #moves .moves-cards{grid-template-columns:1fr;gap:64px;max-width:560px;margin:0 auto}
+  #moves .move-card.edge{margin-top:0}
+  #moves .vs-badge{top:50%}
+}
+@media (max-width:650px){
+  #moves{padding:70px 20px 90px}
+  #moves .moves-head{grid-template-columns:75px 1fr;gap:14px;margin-bottom:40px}
+  #moves .moves-num{font-size:3.2rem}
+  #moves h2{font-size:clamp(1.6rem,8.4vw,2.3rem)}
+  #moves .moves-head > div{display:contents}
+  /* スマホでは傾けない（読みやすさを優先） */
+  #moves .move-card,#moves .move-card.edge{rotate:none;padding:20px 18px 22px}
+  #moves .vs-badge{width:64px;height:64px;font-size:22px}
+}
+
+/* ---- 4つの流派：マップを画面に止めて、スクロールで切りかえる（動き：js/moves.js） ---- */
+#moves .mv-story{margin-top:110px}
+#moves .mv-story-h{margin:0 0 28px;font-family:var(--f-head);font-size:clamp(1.6rem,2.6vw,2.4rem);line-height:1.3}
+#moves .mv-story-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:48px}
+#moves .mv-stage{position:sticky;top:96px;align-self:start}
+/* 中 ◀━━▶ 外 のものさし */
+#moves .mv-scale{display:flex;align-items:center;gap:12px;margin-bottom:14px;font-family:var(--f-head);font-size:22px}
+#moves .mv-scale .track{position:relative;flex:1;height:10px;border-radius:99px;background:linear-gradient(90deg,var(--blue),#ff8c7a)}
+#moves .mv-scale .track b{position:absolute;top:50%;left:calc(var(--p) * 33.33%);width:10px;height:10px;translate:-50% -50%;border-radius:50%;background:var(--paper)}
+#moves .mv-scale .track b:first-of-type{left:4px} #moves .mv-scale .track b:last-of-type{left:calc(100% - 4px)}
+#moves .mv-scale .dot{position:absolute;z-index:1;top:50%;left:calc(4px + var(--at,0) * (100% - 8px) / 3);width:26px;height:26px;translate:-50% -50%;border:3px solid var(--ink);border-radius:50%;background:var(--yellow);transition:left .5s var(--ease-out)}
+/* 仮のマップ */
+#moves .mv-map{display:block;width:100%;height:auto;border:3px solid var(--paper);border-radius:24px;background:#bfe0f7}
+#moves .mv-map .sea{fill:#bfe0f7}
+#moves .mv-map .land{fill:#7cc083}
+#moves .mv-map .hill{fill:#b3906c;opacity:.8}
+#moves .mv-map .bldg rect{fill:var(--paper);stroke:var(--ink);stroke-width:2}
+#moves .mv-map .ring{fill:none;stroke:var(--paper);stroke-width:4;opacity:0;transform-box:fill-box;transform-origin:center;scale:1.08;transition:opacity .4s var(--ease-out),scale .6s var(--ease-out)}
+#moves .mv-map .ring.on{opacity:.95;scale:1}
+#moves .mv-map .ring.now{stroke-dasharray:10 8;stroke:var(--ink)}
+#moves .mv-map .route{fill:none;stroke-width:7;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;opacity:.35}
+#moves .mv-map .route.zone{stroke:#1f5fb8} #moves .mv-map .route.edge{stroke:#e0452f}
+#moves .mv-map .route.now{opacity:1}
+#moves .mv-map .mark{stroke:var(--ink);stroke-width:3;opacity:0;transition:opacity .3s var(--ease-out)}
+#moves .mv-map .mark.zone{fill:var(--blue)} #moves .mv-map .mark.edge{fill:#ff8c7a}
+#moves .mv-map .mark.on{opacity:1}
+#moves .mv-map .kari{font-family:var(--f-body);font-size:14px;font-weight:800;fill:var(--ink);opacity:.5}
+/* 右の文：1つずつ、画面の真ん中に来たらはっきり */
+#moves .mv-steps{margin:0;padding:18vh 0 30vh;list-style:none}
+#moves .mv-step{min-height:62vh;display:flex;flex-direction:column;justify-content:center;opacity:.35;transition:opacity .3s var(--ease-out)}
+#moves .mv-step.now{opacity:1}
+#moves .mv-step > *{max-width:22em}
+#moves .mv-camp{align-self:flex-start;padding:2px 12px;border-radius:999px;font-size:13px;font-weight:800;color:var(--ink)}
+#moves .mv-step.zone .mv-camp{background:var(--blue)} #moves .mv-step.edge .mv-camp{background:#ff8c7a}
+#moves .mv-step h3{margin:10px 0 8px;font-family:var(--f-head);font-size:clamp(2rem,3.4vw,3.2rem);font-weight:400;line-height:1.15}
+#moves .mv-step p{margin:0;font-size:16px;font-weight:700;line-height:1.9}
+/* 動きがないとき（GSAP が読めない・動きを減らす設定）：線は全部引いたまま、文はふつうに並べる */
+#moves .mv-story.static .route{stroke-dashoffset:0;opacity:1}
+#moves .mv-story.static .ring,#moves .mv-story.static .mark{opacity:1;scale:1}
+#moves .mv-story.static .mv-step{min-height:0;margin-bottom:28px;opacity:1}
+#moves .mv-story.static .mv-steps{padding:0}
+
+@media (max-width:900px){
+  /* スマホ・タブレット：マップを上に止めて、文はその下を流れる */
+  #moves .mv-story-grid{grid-template-columns:1fr;gap:0}
+  #moves .mv-stage{top:64px;z-index:2;padding:8px 0 10px;background:#2d61ae}
+  #moves .mv-map{max-height:38vh;width:auto;max-width:100%;margin:0 auto}
+  #moves .mv-scale{font-size:18px}
+  #moves .mv-steps{padding:6vh 0 20vh}
+  #moves .mv-step{min-height:48vh}
+}

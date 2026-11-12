@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Yusei+Magic&family=Chakra+Petch:wght@500;600;700&display=swap">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/win.css">
+  <link rel="stylesheet" href="css/moves.css">
   <!-- ダークモード（色は css/dark.css、切りかえは js/theme-try.js） -->
   <link rel="stylesheet" href="css/dark.css">
   <script src="js/theme-try.js"></script>
@@ -26,9 +27,7 @@
     <nav class="nav-bar" aria-label="メインナビゲーション">
       <a class="brand" href="#top" aria-label="ALGS ゆるガイド トップへ"><span class="brand-main">ALGS</span><span class="brand-sub">ゆるガイド</span></a>
       <a href="#win">どうなったら勝ち？</a>
-      <a href="#maps">マップくわしく</a>
-      <a href="#teams">注目チーム</a>
-      <a href="#ban">BANシステム</a>
+      <a href="#moves">中vs外ムーブ</a>
     </nav>
     <!-- ことばの切りかえ（英語版はこれから） -->
     <div class="nav-lang">
@@ -58,9 +57,7 @@
       <button type="button" class="nav-sq dark drawer-close" id="nav-close" aria-label="メニューをとじる"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       <ul>
         <li><a href="#win">どうなったら勝ち？</a></li>
-        <li><a href="#maps">マップくわしく</a></li>
-        <li><a href="#teams">注目チーム</a></li>
-        <li><a href="#ban">BANシステム</a></li>
+        <li><a href="#moves">中vs外ムーブ</a></li>
       </ul>
       <button type="button" class="btn-pill drawer-watch" data-watch>LIVE を観にいく<svg class="arrow-ico" viewBox="0 0 42 24" aria-hidden="true"><path d="M2 12h35M28 3l10 9-10 9"/></svg></button>
       <p class="drawer-lang"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><b>日本語</b><span>English（準備中）</span></p>
@@ -74,48 +71,45 @@
       <div class="doodle-circle" aria-hidden="true"></div>
       <div class="hero-copy">
         <p class="eyebrow"><span>APEX LEGENDS GLOBAL SERIES</span></p>
-        <!-- 見出しの文言は仮（デザインだけ使う。文言はあとで差しかえ） -->
-        <h1><span class="small-line">競技Apex、</span><span class="big-line">むずかしく</span><span class="big-line offset">考えなくていい。</span></h1>
-        <p class="intro">ルールがわからなくても大丈夫。<br>ALGSをもっと気軽に、もっとおもしろく観るための<br class="desktop-break">初心者向けゆるガイドです。</p>
+        <h1><span class="small-line">Apex<span class="kana">の</span>競技<span class="kana">を</span></span><span class="small-line">見<span class="kana">てみよう。</span></span><span class="big-line offset"><span class="en">ALGS</span> ゆるガイド</span></h1>
+        <p class="intro">ALGSをもっと気軽に、もっとおもしろく観るための<br class="desktop-break">初心者向けガイド。</p>
         <a class="btn-pill" href="#guide"><span>ゆるっと見てみる</span><svg class="arrow-ico" viewBox="0 0 42 24" aria-hidden="true"><path d="M2 12h35M28 3l10 9-10 9"/></svg></a>
       </div>
-      <!-- 3人のイラストは、あとで描いた絵に差しかえる（今は丸と四角の仮置き） -->
+      <!-- リングを宇宙に見立てた図：外の円・ちぢむ円（点線）・安地（白）・最終円（水色）。真ん中に王冠の部隊、まわりに部隊が散らばる -->
       <div class="hero-art" aria-hidden="true">
-        <div class="speech speech-left">ナイス！</div>
-        <div class="speech speech-right">いけるかも</div>
-        <svg viewBox="0 0 620 510">
-          <path class="sun" d="M102 401C45 327 75 190 179 118 291 39 466 67 535 179c72 115 4 274-124 307-111 29-245-3-309-85Z"/>
-          <path class="ray" d="M201 70 180 9m74 45 4-49m44 58 32-47m7 84 52-28M81 252c-34 12-49 27-59 55m61-21-51 47M532 121c32 11 53 30 68 59m-76-27 61 50"/>
-          <rect class="ph" x="168" y="262" width="100" height="150" rx="10" fill="var(--coral)"/><circle class="ph ph-head" cx="218" cy="212" r="46"/>
-          <rect class="ph" x="324" y="272" width="100" height="140" rx="10" fill="var(--blue)"/><circle class="ph ph-head" cx="374" cy="222" r="44"/>
-          <rect class="ph" x="452" y="300" width="90" height="118" rx="10" fill="var(--green)"/><circle class="ph ph-head" cx="497" cy="257" r="40"/>
-          <text class="ph-note" x="355" y="470" text-anchor="middle">（イラスト準備中）</text>
+        <svg class="ring-art" viewBox="0 0 460 420">
+          <circle class="r-out" cx="230" cy="210" r="200"/>
+          <g class="r-mid-wrap"><circle class="r-mid" cx="230" cy="210" r="146"/></g>
+          <path class="r-safe" d="M230 120c52 0 92 40 92 90s-40 88-92 88c-50 0-90-38-90-90s40-88 90-88z"/>
+          <path class="r-final" d="M232 170c22 0 38 18 38 40s-18 38-40 38c-22 0-38-18-38-40s18-38 40-38z"/>
+          <path class="r-path" d="M118 118c30 20 54 44 72 76"/>
+          <rect class="sq" x="216" y="198" width="30" height="30" rx="5" fill="var(--coral)"/>
+          <path class="crown" d="M218 190l7-14 6 9 6-9 7 14z"/>
+          <rect class="sq" x="90" y="96" width="24" height="24" rx="4" fill="var(--blue)" transform="rotate(-6 102 108)"/>
+          <rect class="sq" x="350" y="250" width="24" height="24" rx="4" fill="var(--green)" transform="rotate(8 362 262)"/>
+          <rect class="sq" x="140" y="330" width="24" height="24" rx="4" fill="var(--white)" transform="rotate(-4 152 342)"/>
+          <rect class="sq sq-ink" x="320" y="70" width="24" height="24" rx="4" transform="rotate(5 332 82)"/>
         </svg>
       </div>
     </section>
 
-    <section class="guide-section" id="guide" aria-labelledby="guide-h">
-      <div class="section-heading">
-        <div>
-          <p class="section-kicker">FIRST STEP</p>
-          <h2 id="guide-h">まずは、ここから。<span class="hand-underline"></span></h2>
-        </div>
-        <p>気になるところだけ、つまみ読みでOK。<br>知ると次の観戦がちょっと変わるよ。</p>
-      </div>
+    <!-- 01 の帯：緑の地を画面いっぱいに敷く。上のふちはゆるい波線 -->
+    <section class="first-band" id="guide" aria-labelledby="win-h">
 
-      <div class="guide-grid">
-        <!-- 01 どうなったら勝ち？：トップで、スライド・計算機・スコア表・決勝までの道まで使える大きいカード（見た目：css/win.css、動き：js/win.js） -->
+      <!-- 01 どうなったら勝ち？：トップで、スライド・計算機・スコア表・決勝までの道まで使える大きいカード（見た目：css/win.css、動き：js/win.js） -->
         <article class="feature-guide" id="win" aria-labelledby="win-h">
           <div class="feature-guide-heading">
-            <div><span class="feature-number">01</span><span class="feature-english">HOW TO WIN</span></div>
+            <div><span class="feature-number">01</span></div>
             <div>
-              <h3 id="win-h">どうなったら<wbr>勝ち？</h3>
+              <h2 id="win-h">どうなったら<wbr>勝ち？</h2>
             </div>
+            <!-- 見出しへの答え。用語に下線。「ポーランド・ルール」はのせる・押すと説明（tips）が浮かぶ -->
+            <p class="answer"><span class="a-mark">A.</span><span>50点取って、チャンピオンをとったら<wbr>優勝だよ。<wbr>これを<span class="term">マッチポイント制</span>という。<wbr><span class="term has-tip" tabindex="0" aria-describedby="win-tip-poland">ポーランド・ルール<span class="tip" role="tooltip" id="win-tip-poland"><!-- 説明（あとで書く） --></span></span>と<wbr>呼ぶことも<wbr>あるよ。</span></p>
           </div>
 
           <div class="feature-layout">
             <button type="button" class="video-feature" id="win-vid-open">
-              <span class="video-copy"><span>1分でわかる</span><strong>マッチポイント<br>形式<small class="toha">とは</small><span class="q">？</span></strong></span>
+              <span class="video-copy"><span>1分でわかる</span><strong>マッチポイント<br>制</strong></span>
               <span class="video-play" aria-hidden="true"><i></i></span>
               <span class="video-duration" id="win-vid-len"></span>
             </button>
@@ -249,7 +243,7 @@
                     <p></p>
                   </div>
                   <!-- フキダシの猫アイコンのフチ（どの向きにも同じ太さで広げる） -->
-                  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="win-outline" x="-20%" y="-20%" width="140%" height="140%"><feMorphology in="SourceAlpha" operator="dilate" radius="1" result="d"/><feFlood flood-color="#2a1360"/><feComposite in2="d" operator="in"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter></svg>
+                  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="win-outline" x="-20%" y="-20%" width="140%" height="140%"><feMorphology in="SourceAlpha" operator="dilate" radius="1" result="d"/><feFlood flood-color="#17362f"/><feComposite in2="d" operator="in"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter></svg>
                 </div>
                 <div class="mpx-ctrl">
                   <div class="mpx-btns">
@@ -354,37 +348,107 @@
             </div>
           </dialog>
         </article>
+    </section>
 
-        <a class="guide-card blue" href="#maps" id="maps">
-          <span class="card-number">02</span><span class="card-english">MAP GUIDE</span><span class="soon">準備中</span>
-          <div class="card-illustration"><svg viewBox="0 0 220 150" aria-hidden="true"><path class="scribble paper-fill" d="m24 37 48-18 49 21 52-18 22 88-61 19-48-22-48 22Z"/><path class="scribble thin" d="m72 20 14 87m35-67 13 89M38 61l48 19 38-18 58 18M43 103l43-23 48 22 51-12"/><path class="scribble-fill" d="M119 50c0-14-11-24-25-24S69 36 69 50c0 20 25 42 25 42s25-22 25-42Z"/><circle cx="94" cy="49" r="8" class="ink-fill"/><path class="scribble thin" d="m151 39 7 9 10-5m-18 73 6-12 11 5"/></svg></div>
-          <div class="card-copy">
-            <h3>マップくわしく</h3>
-            <p>降りる場所から最終リングまで。<br>観戦が楽しくなる地図の見方。</p>
+    <!-- 02 中ムーブ vs 外ムーブ：青い帯に、ななめのカードを2枚向かい合わせる（見た目：css/moves.css）
+         カードの中身は仮（AI が書いた概要。正しい内容にあとで差しかえる） -->
+    <section class="moves-band" id="moves" aria-labelledby="moves-h">
+      <div class="moves-in">
+        <div class="moves-head">
+          <span class="moves-num">02</span>
+          <div>
+            <h2 id="moves-h"><span class="nw">中ムーブ <span class="vs-word">vs</span></span> <span class="nw">外ムーブ</span><br><span class="ask">あなたはどっち派⁉</span></h2>
           </div>
-          <span class="card-arrow"><svg class="arrow-ico" viewBox="0 0 42 24" aria-hidden="true"><path d="M2 12h35M28 3l10 9-10 9"/></svg></span>
-        </a>
-        <a class="guide-card yellow" href="#teams" id="teams">
-          <span class="card-number">03</span><span class="card-english">TEAMS TO WATCH</span><span class="soon">準備中</span>
-          <div class="card-illustration"><svg viewBox="0 0 220 150" aria-hidden="true"><path class="scribble paper-fill" d="M49 116c4-30 18-43 39-43 20 0 34 13 39 43"/><circle cx="88" cy="49" r="24" class="scribble paper-fill"/><path class="scribble" d="M68 41c10-13 31-12 42 1M74 77l-16-22-13 8 17 30m47-14 21-27 13 10-19 34"/><circle cx="80" cy="50" r="3" class="ink-fill"/><circle cx="97" cy="50" r="3" class="ink-fill"/><path class="scribble thin" d="M80 61c6 5 12 5 18-1M42 35l-7-13m17 9 3-14m94 24 10-12m-19 4-2-14"/><path class="scribble-fill" d="m132 86 14 5 13-9-2 16 12 10-16 3-6 14-8-14-16-3 11-10Z"/></svg></div>
-          <div class="card-copy">
-            <h3>注目チーム</h3>
-            <p>まずは推しを見つけよう。<br>個性豊かなチームをゆるく紹介。</p>
+        </div>
+
+        <div class="moves-cards">
+          <article class="move-card zone" aria-labelledby="move-zone-h">
+            <p class="mv-tag">安地先行・要塞化</p>
+            <h3 id="move-zone-h">中ムーブ<small>ZONE</small></h3>
+            <div class="mv-box">
+              <div class="mv-meta"><span class="mv-nick">俗称：ちいかわムーブ</span><span class="mv-rate">生存優先度 <b aria-label="5点中5点">★★★★★</b></span></div>
+              <ol class="mv-flow">
+                <li><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 18a14 12 0 0 1 28 0Z"/><path d="M6 18l14 13 14-13M20 18v13"/><rect x="16" y="31" width="8" height="6" rx="1.5"/></svg>降下即漁り</li>
+                <li><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="18" r="3"/><path d="M12 10a11 11 0 0 0 0 16M28 10a11 11 0 0 1 0 16M15.5 13.5a6 6 0 0 0 0 9M24.5 13.5a6 6 0 0 1 0 9M20 21v14M14 35h12"/></svg>調査ビーコン</li>
+                <li><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M7 35V15l13-8 13 8v20Z"/><path d="M16 35v-9h8v9M13 18h4M23 18h4M5 35h30"/></svg>安地中心の建物</li>
+              </ol>
+              <p class="mv-note">物資は少なくても、安全地帯の一番強い建物を最速で確保！</p>
+            </div>
+            <dl class="mv-points">
+              <div><dt class="good">メリット</dt><dd>戦闘を避けて、後半の順位ポイントをほぼ確実に稼げる。</dd></div>
+              <div><dt class="bad">弱点</dt><dd>弾薬や回復アイテムが足りなくなりがち。グレネードの集中砲火にたえる心の強さもいる。</dd></div>
+              <div><dt class="who">代表レジェンド</dt><dd>ワットソン、コースティック、カタリスト、クリプト</dd></div>
+            </dl>
+          </article>
+
+          <span class="vs-badge" aria-hidden="true">VS</span>
+
+          <article class="move-card edge" aria-labelledby="move-edge-h">
+            <p class="mv-tag">じっくりファイト・キル重視</p>
+            <h3 id="move-edge-h">外ムーブ<small>EDGE</small></h3>
+            <div class="mv-box">
+              <div class="mv-meta"><span class="mv-nick">俗称：エッジムーブ／漁夫狩り</span><span class="mv-rate">戦闘力 <b aria-label="5点中5点">★★★★★</b></span></div>
+              <ol class="mv-flow">
+                <li><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M7 14l13-6 13 6v14l-13 6-13-6Z"/><path d="M7 14l13 6 13-6M20 20v14"/></svg>端で物資MAX</li>
+                <li><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 5c3 7 11 9 11 19a11 11 0 0 1-22 0c0-5 3-8 5-10 0 4 2 6 4 6-1-5 0-10 2-15Z"/></svg>第2〜3収縮で戦闘</li>
+                <li><svg viewBox="0 0 40 40" aria-hidden="true"><path class="fill" d="M20 6l12 4v9c0 8-5 13-12 15-7-2-12-7-12-15v-9Z"/></svg>金装備・赤アーマー</li>
+              </ol>
+              <p class="mv-note">円がちぢむのに合わせて、端から部隊を倒しながら強行突破！</p>
+            </div>
+            <dl class="mv-points">
+              <div><dt class="good">メリット</dt><dd>キルポイントをたくさん取れる。強いアーマーと武器で最後の戦いにのぞめる。</dd></div>
+              <div><dt class="bad">弱点</dt><dd>円に追われながら戦うので、漁夫にはさまれて一気に 0pt で全滅するリスクがある。</dd></div>
+              <div><dt class="who">代表レジェンド</dt><dd>バンガロール、ブラッドハウンド、ホライゾン、レイス</dd></div>
+            </dl>
+          </article>
+        </div>
+
+        <!-- 4つの流派：マップが画面に止まって、スクロールで「ガチ中 → ヴァル構成 → 第3円 → 大外」と切りかわる（動き：js/moves.js）
+             マップは仮（あとでユーザーの SVG に差しかえ）。流派の説明も仮 -->
+        <div class="mv-story">
+          <p class="mv-story-h">中と外のあいだにも、いろんな流派がある</p>
+          <div class="mv-story-grid">
+            <div class="mv-stage">
+              <div class="mv-scale" aria-hidden="true">
+                <span class="end">中</span>
+                <span class="track"><i class="dot"></i><b style="--p:0"></b><b style="--p:1"></b><b style="--p:2"></b><b style="--p:3"></b></span>
+                <span class="end">外</span>
+              </div>
+              <svg class="mv-map" viewBox="0 0 600 480" role="img" aria-label="流派ごとの動き方を示す仮のマップ">
+                <rect class="sea" width="600" height="480" rx="24"/>
+                <path class="land" d="M96 150C110 86 196 52 272 60c66 6 104-24 168-8 74 18 118 76 116 150-2 64 36 98 8 158-26 56-98 86-176 82-70-4-104 30-178 14C130 442 70 394 64 326c-6-64 20-110 32-176Z"/>
+                <path class="hill" d="M330 92c40-6 92 6 118 36 20 24 8 52-22 58-44 8-82-6-110-30-24-22-18-58 14-64Z"/>
+                <g class="bldg"><rect x="300" y="226" width="34" height="24" rx="3"/><rect x="342" y="238" width="22" height="18" rx="3"/><rect x="170" y="140" width="26" height="20" rx="3"/><rect x="452" y="320" width="28" height="22" rx="3"/><rect x="380" y="124" width="24" height="18" rx="3"/><rect x="214" y="352" width="26" height="20" rx="3"/></g>
+                <g class="rings">
+                  <circle class="ring" data-i="0" cx="300" cy="244" r="216"/>
+                  <circle class="ring" data-i="1" cx="318" cy="248" r="156"/>
+                  <circle class="ring" data-i="2" cx="326" cy="244" r="102"/>
+                  <circle class="ring" data-i="3" cx="330" cy="242" r="58"/>
+                </g>
+                <g class="routes">
+                  <path class="route zone" id="route-gachi" pathLength="1" d="M296 196c10 18 22 30 34 44"/>
+                  <path class="route zone" id="route-valk" pathLength="1" d="M128 300c40-90 120-150 200-58"/>
+                  <path class="route edge" id="route-third" pathLength="1" d="M470 110c40 50 50 110 14 156-20 24-60 20-96-2"/>
+                  <path class="route edge" id="route-outer" pathLength="1" d="M520 400c-70 50-170 52-250 28-60-18-100-56-112-110"/>
+                </g>
+                <g class="marks">
+                  <rect class="mark zone" data-i="0" x="318" y="228" width="22" height="22" rx="4"/>
+                  <rect class="mark zone" data-i="1" x="316" y="230" width="22" height="22" rx="4"/>
+                  <rect class="mark edge" data-i="2" x="377" y="252" width="22" height="22" rx="4"/>
+                  <rect class="mark edge" data-i="3" x="147" y="307" width="22" height="22" rx="4"/>
+                </g>
+                <text class="kari" x="584" y="466" text-anchor="end">仮のマップ</text>
+              </svg>
+            </div>
+            <ol class="mv-steps">
+              <li class="mv-step zone" data-step="0"><span class="mv-camp">中ムーブ</span><h3>ガチ中</h3><p>最初から円の真ん中へ。強い建物を取って、そこで円を待つ。（仮）</p></li>
+              <li class="mv-step zone" data-step="1"><span class="mv-camp">中ムーブ</span><h3>ヴァル構成</h3><p>ヴァルキリーのウルトで、遠くに降りても一気に真ん中へ飛んでいく。（仮）</p></li>
+              <li class="mv-step edge" data-step="2"><span class="mv-camp">外ムーブ</span><h3>第3円ムーブ</h3><p>はじめは外で物資を集めて、第3円くらいで中へ入っていく。（仮）</p></li>
+              <li class="mv-step edge" data-step="3"><span class="mv-camp">外ムーブ</span><h3>大外</h3><p>最後まで円のふちを回って、外から部隊を倒しながら入っていく。（仮）</p></li>
+            </ol>
           </div>
-          <span class="card-arrow"><svg class="arrow-ico" viewBox="0 0 42 24" aria-hidden="true"><path d="M2 12h35M28 3l10 9-10 9"/></svg></span>
-        </a>
-        <a class="guide-card green" href="#ban" id="ban">
-          <span class="card-number">04</span><span class="card-english">BAN SYSTEM</span><span class="soon">準備中</span>
-          <div class="card-illustration"><svg viewBox="0 0 220 150" aria-hidden="true"><path class="scribble paper-fill" d="m43 36 56-12 18 87-56 12Z"/><path class="scribble paper-fill" d="m104 26 59 8-12 89-59-8Z"/><circle cx="126" cy="73" r="28" class="scribble"/><path class="scribble" d="m107 53 39 41"/><path class="scribble thin" d="m55 51 32-7M59 65l27-6m-23 48 22-5"/><path class="scribble-fill" d="m168 30 5 12 13 1-10 8 3 13-11-7-12 7 3-13-10-8 13-1Z"/></svg></div>
-          <div class="card-copy">
-            <h3>BANシステム</h3>
-            <p>レジェンドが使えなくなる？<br>新ルールも図解でかんたんに。</p>
-          </div>
-          <span class="card-arrow"><svg class="arrow-ico" viewBox="0 0 42 24" aria-hidden="true"><path d="M2 12h35M28 3l10 9-10 9"/></svg></span>
-        </a>
+        </div>
       </div>
-
-      <p class="more-note"><span aria-hidden="true">✳</span>ガイドはこれからも増えていきます</p>
     </section>
   </main>
 
@@ -404,6 +468,10 @@
   </footer>
   <script src="js/site.js"></script>
   <script src="js/win.js"></script>
+  <!-- スクロールの演出（GSAP + ScrollTrigger） -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="js/moves.js"></script>
 </body>
 
 </html>

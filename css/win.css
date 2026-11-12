@@ -1,16 +1,28 @@
 /* 01「どうなったら勝ち？」の見た目。全部 #win の中だけに効く
    トップの大きいカード：見出し → スライドのサムネ・計算機・スコア表 → 決勝の帯（押すと決勝までの道がひらく） */
-#win{grid-column:1/-1;position:relative;margin-bottom:24px;padding:34px;color:var(--ink);background:var(--coral);border:3px solid var(--ink);border-radius:29px 20px 35px 23px;box-shadow:7px 8px 0 rgba(246,240,228,.24);transform:rotate(-.25deg)}
-/* キーボードで選んだときの枠：コーラルの地の上ではコーラルの枠が見えないので、深緑に */
-#win :focus-visible{outline-color:var(--ink)}
+#win{position:relative;max-width:1280px;margin:0 auto;color:var(--paper)}
+/* キーボードで選んだときの枠：赤い帯の上ではクリーム、白い箱と黄色い帯の中では深緑 */
+#win :focus-visible{outline-color:var(--paper)}
+#win .answer :focus-visible,#win .tournament-feature :focus-visible{outline-color:var(--ink)}
 #win .day{font-size:12px;font-weight:800;letter-spacing:.12em;color:var(--muted)}
 #win .feature-guide-heading{display:grid;grid-template-columns:145px 1fr;gap:20px;align-items:end;margin-bottom:28px}
+/* タブレット幅：「01」の列を中身の幅にして、見出しと答えを左へ寄せる */
+@media (max-width:1000px) and (min-width:651px){#win .feature-guide-heading{grid-template-columns:auto 1fr;gap:28px}}
 #win .feature-guide-heading > div:first-child{display:flex;align-items:flex-end;gap:12px}
-#win .feature-number{font-family:var(--f-head);font-size:4.4rem;line-height:.85}
-/* 縦の英字ラベルは、ほかのカード（.card-english）と同じ右上に */
-#win .feature-english{position:absolute;top:30px;right:25px;font-size:12px;font-weight:800;letter-spacing:.16em;writing-mode:vertical-rl}
-#win .feature-guide-heading h3{margin:0 0 5px;font-family:var(--f-body);font-size:clamp(1.9rem,3.8vw,2.7rem);font-weight:800;line-height:1.2;letter-spacing:-.04em;word-break:keep-all}
-#win .feature-guide-heading p{margin:0;font-size:16px;font-weight:700}
+/* 「01」は見出しと下をそろえる（画面の幅 1614px で 101px・見出し 72px になる比率） */
+#win .feature-number{padding-bottom:.15em;font-family:var(--f-head);font-size:clamp(4.4rem,6.26vw,6.3rem);line-height:.85}
+#win .feature-guide-heading h2{margin:0 0 5px;font-family:var(--f-head);font-size:clamp(2.4rem,2.4vw + 33px,4.5rem);font-weight:400;line-height:1.2;letter-spacing:-.04em;word-break:keep-all}
+/* 見出しの答え（白い紙）。「A.」はぶら下げて、2行目からは本文の頭にそろえる */
+#win .feature-guide-heading .answer{grid-column:2;display:flex;gap:.6em;margin:0 clamp(0px,10vw,160px) 0 0;padding:14px 26px 16px;color:var(--ink);background:var(--white);border:3px solid var(--paper);border-radius:24px 18px 27px 16px;font-size:clamp(16px,1.6vw,19px);font-weight:800;line-height:1.9;word-break:auto-phrase;overflow-wrap:anywhere}
+/* 「A.」は大きくして、1行目の上にそろえる */
+#win .answer .a-mark{flex:none;align-self:flex-start;font-family:var(--f-num);font-size:1.9em;font-weight:700;line-height:1}
+/* 用語：コーラルの下線。前後に少し空きをとる */
+#win .answer .term{position:relative;margin-inline:.35em;text-decoration:underline 3px var(--coral);text-underline-offset:.35em;white-space:nowrap}
+#win .answer .has-tip{cursor:help;border-radius:4px}
+/* tips：のせる・キーボードで選ぶ・押すと、上に浮かぶ */
+#win .answer .tip{position:absolute;left:50%;bottom:calc(100% + 10px);z-index:5;min-width:120px;min-height:2.4em;max-width:min(280px,80vw);width:max-content;padding:8px 12px;border-radius:10px 8px 12px 7px;background:var(--ink);color:var(--paper);font-size:13px;font-weight:700;line-height:1.6;white-space:normal;text-align:left;opacity:0;visibility:hidden;translate:-50% 4px;transition:opacity .15s var(--ease-out),translate .15s var(--ease-out),visibility .15s;pointer-events:none}
+#win .answer .tip::after{content:"";position:absolute;left:50%;top:100%;translate:-50% 0;border:7px solid transparent;border-top-color:var(--ink)}
+#win .answer .has-tip:hover .tip,#win .answer .has-tip:focus .tip{opacity:1;visibility:visible;translate:-50% 0}
 #win .feature-layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(360px,.85fr);gap:18px}
 #win .feature-label{display:block;font-size:13px;font-weight:800;letter-spacing:.16em;opacity:.82}
 #win .video-feature,#win .tool,#win .tournament-trigger,#win .fold-foot{font:inherit;color:inherit;cursor:pointer}
@@ -18,10 +30,7 @@
 #win .video-feature{position:relative;display:flex;flex-direction:column;align-items:flex-start;min-height:385px;padding:24px;overflow:hidden;text-align:left;color:var(--paper);background:var(--ink) url(../img/s1-thumb-blur.webp) center/cover no-repeat;border:3px solid var(--ink);border-radius:22px 16px 27px 18px;isolation:isolate}
 #win .video-copy{position:absolute;top:32%;left:8%;display:block;rotate:-2deg}
 #win .video-copy > span{position:relative;top:-50px;display:block;width:fit-content;margin-bottom:7px;padding:5px 12px;color:var(--ink);background:var(--yellow);font-size:19px;font-weight:800}
-#win .video-copy strong{position:relative;top:-40px;display:block;font-family:var(--f-head);font-size:clamp(2.1rem,4.3vw,4.4rem);font-weight:400;line-height:1.08;letter-spacing:-.06em}
-/* 「とは」は小さく、「？」は中くらいにして、「マッチポイント形式」を主役に */
-#win .video-copy .toha{margin-left:.5em;font-size:.62em}
-#win .video-copy .q{font-size:.8em}
+#win .video-copy strong{position:relative;top:-40px;display:block;text-align:right;font-family:var(--f-head);font-size:clamp(2.1rem,4.3vw,4.4rem);font-weight:400;line-height:1.08;letter-spacing:-.06em}
 #win .video-play{position:absolute;right:12%;bottom:18%;width:88px;height:88px;display:grid;place-items:center;background:var(--coral);border:3px solid var(--paper);border-radius:50% 46% 53% 48%;box-shadow:4px 4px 0 var(--paper);transition:transform .18s var(--ease-out),box-shadow .18s var(--ease-out)}
 #win .video-feature:hover .video-play{transform:rotate(7deg) translate(3px,3px);box-shadow:1px 1px 0 var(--paper)}
 #win .video-play i{display:block;width:0;height:0;margin-left:6px;border-top:12px solid transparent;border-bottom:12px solid transparent;border-left:20px solid var(--paper)}
@@ -54,7 +63,7 @@
 @media (hover:none){#win .calc-tool .tool-hand{opacity:1;translate:0 0}}
 /* 決勝の帯と、たてにひらく決勝までの道 */
 /* 外がわの地は中身（決勝までの道）と同じ色にする。黄色だと、角丸で切ったふちに黄色がうすくにじんで見えるので、黄色は帯（ボタン）にだけ敷く */
-#win .tournament-feature{grid-column:1/-1;overflow:hidden;background:var(--paper);border:3px solid var(--ink);border-radius:19px 27px 20px 25px}
+#win .tournament-feature{grid-column:1/-1;overflow:hidden;color:var(--ink);background:var(--paper);border:3px solid var(--ink);border-radius:19px 27px 20px 25px}
 /* PC では、文字の左に帯の幅の 30% くらいの空きをとる（真ん中合わせだと右のボタンとぶつかるので） */
 #win .tournament-trigger{width:100%;min-height:110px;padding:20px 26px 20px clamp(26px,120% - 560px,30%);display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:24px;text-align:left;background:var(--yellow);border:0}
 #win .tournament-title strong,#win .tournament-title > small{display:block}
@@ -122,12 +131,10 @@
   #win .tool-hand{right:-22px}
 }
 @media (max-width:650px){
-  #win{padding:22px 17px;margin-bottom:14px;border-radius:22px 16px 27px 18px;transform:none}
-  #win .feature-guide-heading{grid-template-columns:75px 1fr;gap:14px;align-items:center;margin-bottom:34px;padding-right:18px}
+  #win .feature-guide-heading{grid-template-columns:75px 1fr;gap:14px;align-items:center;margin-bottom:34px}
   #win .feature-number{font-size:3.2rem}
-  #win .feature-english{top:14px;right:12px;font-size:11px;letter-spacing:.12em}
-  #win .feature-guide-heading h3{font-size:clamp(1.35rem,7vw,1.9rem)}
-  #win .feature-guide-heading p{margin-top:5px;font-size:13px;line-height:1.5}
+  #win .feature-guide-heading h2{font-size:clamp(1.6rem,8.4vw,2.3rem)}
+  #win .feature-guide-heading .answer{grid-column:1/-1;margin-right:0;padding:12px 16px 14px;font-size:15px}
   #win .tournament-title > small{font-size:13px}
   #win .tournament-title strong{font-size:clamp(1.1rem,5.4vw,1.4rem)}
   #win .feature-label{font-size:11px}
