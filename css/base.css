@@ -15,6 +15,8 @@
   --coral-ink:#cf3f28;
   /* 部品の動きは「すっと始まって、ゆっくり止まる」 */
   --ease-out:cubic-bezier(.23,1,.32,1);
+  /* 角の丸み：大＝カード・窓・大きい箱（3px の線）、中＝カードの中の箱・小さい窓、小＝ナビ・タグなど小さい部品 */
+  --r-l:18px;--r-m:12px;--r-s:6px;
   /* セクションの上のふちのゆるい波線（mask に使う。横に 600px ずつくり返す） */
   --wave:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 40' preserveAspectRatio='none'%3E%3Cpath d='M0 22C100 4 200 4 300 22S500 40 600 22V40H0Z'/%3E%3C/svg%3E");
   --f-body:"M PLUS Rounded 1c","Hiragino Maru Gothic ProN",sans-serif;
@@ -41,7 +43,7 @@ main{position:relative;overflow:hidden;overflow:clip}
    スマホ：右上の2つの四角いボタン（観戦・メニュー）。メニューを押すと、左のふちがヨレた紙のパネルが右から出てくる */
 .site-nav{position:fixed;z-index:40;top:10px;left:0;right:0;display:flex;justify-content:center;gap:8px;padding-inline:12px;pointer-events:none}
 .site-nav > *{pointer-events:auto;flex:none}
-.nav-bar,.nav-box,.nav-sq{border:2px solid var(--ink);border-radius:8px 6px 9px 7px;background:var(--white);box-shadow:3px 3px 0 var(--ink)}
+.nav-bar,.nav-box,.nav-sq{border:2px solid var(--ink);border-radius:var(--r-s);background:var(--white);box-shadow:3px 3px 0 var(--ink)}
 .nav-bar{display:flex;align-items:center;gap:4px;padding:6px 10px 6px 14px}
 .brand{display:inline-flex;align-items:flex-end;gap:6px;margin-right:10px;rotate:-2deg}
 .brand-main{font-family:var(--f-head);font-size:24px;line-height:.9;letter-spacing:-.08em}
@@ -81,8 +83,8 @@ main{position:relative;overflow:hidden;overflow:clip}
 .lang-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .lang-btn .chev{width:18px;height:18px;transition:rotate .18s var(--ease-out)}
 .lang-btn[aria-expanded="true"] .chev{rotate:180deg}
-.lang-menu{position:absolute;top:calc(100% + 8px);right:0;min-width:100%;margin:0;padding:6px;list-style:none;border:2px solid var(--ink);border-radius:10px 8px 12px 7px;background:var(--white);box-shadow:3px 3px 0 var(--ink)}
-.lang-menu a,.lang-soon{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 10px;border-radius:6px;font-size:15px;font-weight:700;white-space:nowrap}
+.lang-menu{position:absolute;top:calc(100% + 8px);right:0;min-width:100%;margin:0;padding:6px;list-style:none;border:2px solid var(--ink);border-radius:var(--r-m);background:var(--white);box-shadow:3px 3px 0 var(--ink)}
+.lang-menu a,.lang-soon{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 10px;border-radius:var(--r-s);font-size:15px;font-weight:700;white-space:nowrap}
 .lang-menu a[aria-current]{background:var(--paper)}
 .lang-soon{color:var(--muted)}
 .lang-soon small{font-size:12px}
@@ -176,7 +178,7 @@ main{position:relative;overflow:hidden;overflow:clip}
 .section-heading > p{margin:0 0 8px;font-size:17px;font-weight:700;line-height:1.9}
 .guide-grid{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 /* 02〜04 のカード */
-.guide-card{position:relative;min-height:470px;padding:25px 24px;display:flex;flex-direction:column;overflow:hidden;color:var(--ink);border:3px solid var(--ink);border-radius:25px 19px 29px 18px;box-shadow:5px 5px 0 rgba(246,240,228,.24);transition:transform .22s var(--ease-out),box-shadow .22s var(--ease-out)}
+.guide-card{position:relative;min-height:470px;padding:25px 24px;display:flex;flex-direction:column;overflow:hidden;color:var(--ink);border:3px solid var(--ink);border-radius:var(--r-l);box-shadow:5px 5px 0 rgba(246,240,228,.24);transition:transform .22s var(--ease-out),box-shadow .22s var(--ease-out)}
 .guide-card:nth-child(odd){transform:rotate(-.8deg)}
 .guide-card:nth-child(even){transform:rotate(1.2deg) translateY(10px)}
 .guide-card:hover{z-index:2;transform:rotate(0) translateY(-10px);box-shadow:9px 12px 0 rgba(246,240,228,.24)}
@@ -196,7 +198,7 @@ main{position:relative;overflow:hidden;overflow:clip}
 .card-arrow{position:absolute;right:20px;bottom:23px;width:46px;height:46px;display:grid;place-items:center;border-radius:50%;background:var(--ink);color:var(--paper)}
 .card-arrow .arrow-ico{width:24px}
 /* まだページがないカード */
-.soon{position:absolute;top:22px;right:58px;padding:2px 10px;border:2px solid var(--ink);border-radius:20px;background:var(--white);font-size:11px;font-weight:800;rotate:6deg}
+.soon{position:absolute;top:22px;right:58px;padding:2px 10px;border:2px solid var(--ink);border-radius:999px;background:var(--white);font-size:11px;font-weight:800;rotate:6deg}
 .more-note{margin:58px auto 0;text-align:center;font-size:15px;font-weight:800;letter-spacing:.08em}
 .more-note span{display:inline-block;margin-right:8px;color:var(--yellow);font-size:1rem}
 

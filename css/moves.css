@@ -18,9 +18,9 @@
 /* 2枚のカードと VS */
 #moves .moves-cards{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
 /* 紺の地では深緑の影が見えないので、ふちと影はクリーム寄りに */
-#moves .move-card{position:relative;padding:26px 28px 28px;color:var(--ink);border:3px solid var(--paper);border-radius:24px 18px 28px 20px;box-shadow:6px 6px 0 rgba(246,240,228,.28)}
+#moves .move-card{position:relative;padding:26px 28px 28px;color:var(--ink);border:3px solid var(--paper);border-radius:var(--r-l);box-shadow:6px 6px 0 rgba(246,240,228,.28)}
 #moves .move-card.zone{background:var(--blue);rotate:-2deg}
-#moves .move-card.edge{margin-top:28px;background:#ff8c7a;rotate:2deg;border-radius:19px 26px 21px 27px}
+#moves .move-card.edge{margin-top:28px;background:#ff8c7a;rotate:2deg}
 #moves .vs-badge{position:absolute;left:50%;top:44%;z-index:2;translate:-50% -50%;width:84px;height:84px;display:grid;place-items:center;border:3px solid var(--paper);border-radius:52% 48% 50% 47%;background:var(--ink);color:var(--paper);font-family:var(--f-num);font-size:28px;font-weight:700;rotate:-8deg}
 
 #moves .mv-tag{display:inline-block;margin:0 0 12px;padding:3px 12px;border:2px solid var(--ink);border-radius:999px;background:var(--white);font-size:13px;font-weight:800}
@@ -28,21 +28,21 @@
 #moves .move-card h3 small{font-family:var(--f-num);font-size:.45em;font-weight:700;letter-spacing:.08em}
 
 /* 動き方：アイコン → アイコン → アイコン */
-#moves .mv-box{padding:14px 16px 12px;border:2px solid var(--ink);border-radius:16px 12px 18px 13px;background:var(--white)}
+#moves .mv-box{padding:14px 16px 12px;border:2px solid var(--ink);border-radius:var(--r-m);background:var(--white)}
 #moves .mv-meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;font-size:13px;font-weight:800}
-#moves .mv-nick{padding:1px 8px;border:1.5px solid var(--ink);border-radius:6px}
+#moves .mv-nick{padding:1px 8px;border:1.5px solid var(--ink);border-radius:var(--r-s)}
 #moves .mv-rate b{color:var(--coral-ink);letter-spacing:.05em}
 #moves .mv-flow{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin:14px 0 10px;padding:0;list-style:none}
 #moves .mv-flow li{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px;font-weight:800;line-height:1.4;text-align:center;word-break:auto-phrase}
 #moves .mv-flow li + li::before{content:"→";position:absolute;left:-14px;top:14px;font-size:18px;font-weight:700}
 #moves .mv-flow svg{width:44px;height:44px;fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 #moves .mv-flow svg .fill{fill:var(--coral)}
-#moves .mv-note{margin:0;padding:6px 10px;border-radius:8px;background:var(--paper);font-size:13px;font-weight:700;line-height:1.6;text-align:center}
+#moves .mv-note{margin:0;padding:6px 10px;border-radius:var(--r-s);background:var(--paper);font-size:13px;font-weight:700;line-height:1.6;text-align:center}
 
 /* 特徴とレジェンド */
 #moves .mv-points{display:grid;gap:8px;margin:16px 0 0}
 #moves .mv-points div{display:grid;grid-template-columns:auto 1fr;gap:8px;align-items:baseline}
-#moves .mv-points dt{padding:1px 8px;border-radius:6px;background:var(--ink);color:var(--paper);font-size:12px;font-weight:800;white-space:nowrap}
+#moves .mv-points dt{padding:1px 8px;border-radius:var(--r-s);background:var(--ink);color:var(--paper);font-size:12px;font-weight:800;white-space:nowrap}
 #moves .mv-points dd{margin:0;font-size:14px;font-weight:700;line-height:1.7}
 
 @media (max-width:900px){
@@ -73,7 +73,7 @@
 #moves .mv-scale .track b:first-of-type{left:4px} #moves .mv-scale .track b:last-of-type{left:calc(100% - 4px)}
 #moves .mv-scale .dot{position:absolute;z-index:1;top:50%;left:calc(4px + var(--at,0) * (100% - 8px) / 3);width:26px;height:26px;translate:-50% -50%;border:3px solid var(--ink);border-radius:50%;background:var(--yellow);transition:left .5s var(--ease-out)}
 /* 仮のマップ */
-#moves .mv-map{display:block;width:100%;height:auto;border:3px solid var(--paper);border-radius:24px;background:#bfe0f7}
+#moves .mv-map{display:block;width:100%;height:auto;border:3px solid var(--paper);border-radius:var(--r-l);background:#bfe0f7}
 #moves .mv-map .sea{fill:#bfe0f7}
 #moves .mv-map .land{fill:#7cc083}
 #moves .mv-map .hill{fill:#b3906c;opacity:.8}

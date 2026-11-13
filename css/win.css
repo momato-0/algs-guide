@@ -13,35 +13,35 @@
 #win .feature-number{padding-bottom:.15em;font-family:var(--f-head);font-size:clamp(4.4rem,6.26vw,6.3rem);line-height:.85}
 #win .feature-guide-heading h2{margin:0 0 5px;font-family:var(--f-head);font-size:clamp(2.4rem,2.4vw + 33px,4.5rem);font-weight:400;line-height:1.2;letter-spacing:-.04em;word-break:keep-all}
 /* 見出しの答え（白い紙）。「A.」はぶら下げて、2行目からは本文の頭にそろえる */
-#win .feature-guide-heading .answer{grid-column:2;display:flex;gap:.6em;margin:0 clamp(0px,10vw,160px) 0 0;padding:14px 26px 16px;color:var(--ink);background:var(--white);border:3px solid var(--paper);border-radius:24px 18px 27px 16px;font-size:clamp(16px,1.6vw,19px);font-weight:800;line-height:1.9;word-break:auto-phrase;overflow-wrap:anywhere}
+#win .feature-guide-heading .answer{grid-column:2;display:flex;gap:.6em;margin:0 clamp(0px,10vw,160px) 0 0;padding:14px 26px 16px;color:var(--ink);background:var(--white);border:3px solid var(--paper);border-radius:var(--r-l);font-size:clamp(16px,1.6vw,19px);font-weight:800;line-height:1.9;word-break:auto-phrase;overflow-wrap:anywhere}
 /* 「A.」は大きくして、1行目の上にそろえる */
 #win .answer .a-mark{flex:none;align-self:flex-start;font-family:var(--f-num);font-size:1.9em;font-weight:700;line-height:1}
 /* 用語：コーラルの下線。前後に少し空きをとる */
 #win .answer .term{position:relative;margin-inline:.35em;text-decoration:underline 3px var(--coral);text-underline-offset:.35em;white-space:nowrap}
 #win .answer .has-tip{cursor:help;border-radius:4px}
 /* tips：のせる・キーボードで選ぶ・押すと、上に浮かぶ */
-#win .answer .tip{position:absolute;left:50%;bottom:calc(100% + 10px);z-index:5;min-width:120px;min-height:2.4em;max-width:min(280px,80vw);width:max-content;padding:8px 12px;border-radius:10px 8px 12px 7px;background:var(--ink);color:var(--paper);font-size:13px;font-weight:700;line-height:1.6;white-space:normal;text-align:left;opacity:0;visibility:hidden;translate:-50% 4px;transition:opacity .15s var(--ease-out),translate .15s var(--ease-out),visibility .15s;pointer-events:none}
+#win .answer .tip{position:absolute;left:50%;bottom:calc(100% + 10px);z-index:5;min-width:120px;min-height:2.4em;max-width:min(280px,80vw);width:max-content;padding:8px 12px;border-radius:var(--r-m);background:var(--ink);color:var(--paper);font-size:13px;font-weight:700;line-height:1.6;white-space:normal;text-align:left;opacity:0;visibility:hidden;translate:-50% 4px;transition:opacity .15s var(--ease-out),translate .15s var(--ease-out),visibility .15s;pointer-events:none}
 #win .answer .tip::after{content:"";position:absolute;left:50%;top:100%;translate:-50% 0;border:7px solid transparent;border-top-color:var(--ink)}
 #win .answer .has-tip:hover .tip,#win .answer .has-tip:focus .tip{opacity:1;visibility:visible;translate:-50% 0}
 #win .feature-layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(360px,.85fr);gap:18px}
 #win .feature-label{display:block;font-size:13px;font-weight:800;letter-spacing:.16em;opacity:.82}
 #win .video-feature,#win .tool,#win .tournament-trigger,#win .fold-foot{font:inherit;color:inherit;cursor:pointer}
 /* スライドのサムネ：スライドの中身をぼかした絵を敷いて、「なんだろう？」と押したくなるように */
-#win .video-feature{position:relative;display:flex;flex-direction:column;align-items:flex-start;min-height:385px;padding:24px;overflow:hidden;text-align:left;color:var(--paper);background:var(--ink) url(../img/s1-thumb-blur.webp) center/cover no-repeat;border:3px solid var(--ink);border-radius:22px 16px 27px 18px;isolation:isolate}
+#win .video-feature{position:relative;display:flex;flex-direction:column;align-items:flex-start;min-height:385px;padding:24px;overflow:hidden;text-align:left;color:var(--paper);background:var(--ink) url(../img/s1-thumb-blur.webp) center/cover no-repeat;border:3px solid var(--ink);border-radius:var(--r-l);isolation:isolate}
 #win .video-copy{position:absolute;top:32%;left:8%;display:block;rotate:-2deg}
 #win .video-copy > span{position:relative;top:-50px;display:block;width:fit-content;margin-bottom:7px;padding:5px 12px;color:var(--ink);background:var(--yellow);font-size:19px;font-weight:800}
 #win .video-copy strong{position:relative;top:-40px;display:block;text-align:right;font-family:var(--f-head);font-size:clamp(2.1rem,4.3vw,4.4rem);font-weight:400;line-height:1.08;letter-spacing:-.06em}
 #win .video-play{position:absolute;right:12%;bottom:18%;width:88px;height:88px;display:grid;place-items:center;background:var(--coral);border:3px solid var(--paper);border-radius:50% 46% 53% 48%;box-shadow:4px 4px 0 var(--paper);transition:transform .18s var(--ease-out),box-shadow .18s var(--ease-out)}
 #win .video-feature:hover .video-play{transform:rotate(7deg) translate(3px,3px);box-shadow:1px 1px 0 var(--paper)}
 #win .video-play i{display:block;width:0;height:0;margin-left:6px;border-top:12px solid transparent;border-bottom:12px solid transparent;border-left:20px solid var(--paper)}
-#win .video-duration{position:absolute;right:22px;top:20px;padding:4px 10px;color:var(--ink);background:var(--paper);border-radius:20px;font-family:var(--f-num);font-size:12px;font-weight:700}
+#win .video-duration{position:absolute;right:22px;top:20px;padding:4px 10px;color:var(--ink);background:var(--paper);border-radius:999px;font-family:var(--f-num);font-size:12px;font-weight:700}
 #win .video-duration:empty{display:none}
 #win .video-caption{position:absolute;left:24px;bottom:20px;font-size:14px;font-weight:700;letter-spacing:.05em;opacity:.75}
 /* 便利ツール：カードにせず、大きいアイコンと名前を並べる。マウスをのせる・キーボードで選ぶと、指がアイコンにのる */
 #win .tool-cluster{display:flex;flex-direction:column;justify-content:center;gap:8px;padding:4px 0 4px 10px}
 /* 「01 どうなったら勝ち？」の見出しと区別がつくよう、クリームの字のまわりを深緑でふちどる */
 #win .tools-title{margin:0 0 4px 6px;color:var(--paper);text-shadow:-2px -2px 0 var(--ink),2px -2px 0 var(--ink),-2px 2px 0 var(--ink),2px 2px 0 var(--ink),0 -2px 0 var(--ink),0 2px 0 var(--ink),-2px 0 0 var(--ink),2px 0 0 var(--ink);font-family:var(--f-body);font-size:1.5rem;font-weight:800;line-height:1.2}
-#win .tool{position:relative;display:grid;grid-template-columns:120px 1fr;align-items:center;gap:20px;min-height:150px;padding:12px 16px;text-align:left;background:rgba(255,253,247,.14);border:0;border-radius:22px 16px 25px 18px;transition:background-color .18s var(--ease-out)}
+#win .tool{position:relative;display:grid;grid-template-columns:120px 1fr;align-items:center;gap:20px;min-height:150px;padding:12px 16px;text-align:left;background:rgba(255,253,247,.14);border:0;border-radius:var(--r-l);transition:background-color .18s var(--ease-out)}
 #win .tool:hover{background:rgba(255,253,247,.24)}
 #win .tool-art{position:relative;display:grid;place-items:center;height:140px}
 #win .tool-icon{width:auto;filter:drop-shadow(3px 3px 0 var(--ink));transition:rotate .18s var(--ease-out),translate .18s var(--ease-out)}
@@ -63,7 +63,7 @@
 @media (hover:none){#win .calc-tool .tool-hand{opacity:1;translate:0 0}}
 /* 決勝の帯と、たてにひらく決勝までの道 */
 /* 外がわの地は中身（決勝までの道）と同じ色にする。黄色だと、角丸で切ったふちに黄色がうすくにじんで見えるので、黄色は帯（ボタン）にだけ敷く */
-#win .tournament-feature{grid-column:1/-1;overflow:hidden;color:var(--ink);background:var(--paper);border:3px solid var(--ink);border-radius:19px 27px 20px 25px}
+#win .tournament-feature{grid-column:1/-1;overflow:hidden;color:var(--ink);background:var(--paper);border:3px solid var(--ink);border-radius:var(--r-l)}
 /* PC では、文字の左に帯の幅の 30% くらいの空きをとる（真ん中合わせだと右のボタンとぶつかるので） */
 #win .tournament-trigger{width:100%;min-height:110px;padding:20px 26px 20px clamp(26px,120% - 560px,30%);display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:24px;text-align:left;background:var(--yellow);border:0}
 #win .tournament-title strong,#win .tournament-title > small{display:block}
@@ -159,7 +159,7 @@
 }
 
 /* ---- 計算機とスコア表の窓（PCは真ん中、スマホは下からせり上がる）。クリームの紙に深緑の太い線、ずらしたコーラルの影 ---- */
-#win .dlg{padding:0;border:3px solid var(--ink);border-radius:25px 18px 29px 20px;width:min(400px,calc(100% - 32px));max-width:none;max-height:calc(100dvh - 32px);color:var(--ink);background:var(--paper);box-shadow:8px 8px 0 var(--coral);overflow:visible}
+#win .dlg{padding:0;border:3px solid var(--ink);border-radius:var(--r-l);width:min(400px,calc(100% - 32px));max-width:none;max-height:calc(100dvh - 32px);color:var(--ink);background:var(--paper);box-shadow:8px 8px 0 var(--coral);overflow:visible}
 #win .dlg::backdrop{background:color-mix(in srgb,var(--ink) 70%,transparent)}
 #win .dlg[open]{animation:win-dlgPop .28s cubic-bezier(.3,1.4,.5,1)}
 #win .dlg-in{padding:14px 18px 20px;max-height:calc(100dvh - 32px);overflow:auto;display:flex;flex-direction:column;gap:16px;box-sizing:border-box}
@@ -182,7 +182,7 @@
 #win .x::before,#win .x::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:2.5px;border-radius:1px;background:var(--paper);transform:translate(-50%,-50%) rotate(45deg)}
 #win .x::after{transform:translate(-50%,-50%) rotate(-45deg)}
 #win .x:hover{background:color-mix(in srgb,var(--ink) 80%,var(--coral))}
-#win .pan{background:var(--white);border:2px solid var(--ink);border-radius:18px 14px 20px 13px;padding:16px 18px}
+#win .pan{background:var(--white);border:2px solid var(--ink);border-radius:var(--r-m);padding:16px 18px}
 /* 上の段：今の点数・スライダー・あと何点。点数の丸はわざと上にはみ出す */
 #win .pan1{padding:14px 0 0;margin-top:30px;box-shadow:3px 3px 0 var(--ink)}
 #win .now{display:flex;align-items:center;justify-content:center;gap:10px;font-weight:800;font-size:16px;padding:0 16px}
@@ -199,7 +199,7 @@
 #win input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-10px;border-radius:50%;background:var(--coral);border:3px solid var(--ink)}
 #win input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--coral);border:3px solid var(--ink)}
 /* あと何点の帯 */
-#win .need{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;min-height:76px;padding:6px 16px;border-radius:0 0 18px 11px;font-weight:800;font-size:17px;background:var(--ink);color:var(--paper)}
+#win .need{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;min-height:76px;padding:6px 16px;border-radius:0 0 calc(var(--r-m) - 2px) calc(var(--r-m) - 2px);font-weight:800;font-size:17px;background:var(--ink);color:var(--paper)}
 #win .need .arr{width:34px;height:auto;flex:none}
 #win .need .bn{font-family:var(--f-num);font-size:52px;line-height:1;color:var(--yellow)}
 #win .need.done{background:var(--lit);color:var(--lit-ink);font-size:15px;text-align:center;line-height:1.5}
@@ -208,7 +208,7 @@
 #win .exl{display:flex;align-items:center;justify-content:flex-end;gap:12px}
 #win .exl:first-child .dd{margin-left:auto}
 #win .tail{width:3em;text-align:left}
-#win .dd{font:inherit;font-weight:800;color:var(--ink);padding:9px 40px 9px 20px;border:2px solid var(--ink);border-radius:12px 9px 13px 8px;background-color:var(--paper);box-shadow:2px 2px 0 var(--ink);cursor:pointer;appearance:none;-webkit-appearance:none;
+#win .dd{font:inherit;font-weight:800;color:var(--ink);padding:9px 40px 9px 20px;border:2px solid var(--ink);border-radius:var(--r-m);background-color:var(--paper);box-shadow:2px 2px 0 var(--ink);cursor:pointer;appearance:none;-webkit-appearance:none;
   background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(135deg,var(--ink) 50%,transparent 50%);
   background-position:calc(100% - 21px) 55%,calc(100% - 15px) 55%;background-size:6px 6px;background-repeat:no-repeat}
 #win .dd option{background:var(--white);color:var(--ink)}
@@ -234,7 +234,7 @@
 @keyframes win-dlgPop{from{transform:scale(.92);opacity:0}to{transform:none;opacity:1}}
 @keyframes win-sheetUp{from{transform:translateY(100%)}to{transform:none}}
 @media (max-width:600px){
-  #win .dlg{width:100%;margin:auto 0 0;border-width:3px 0 0;border-radius:26px 22px 0 0;box-shadow:0 -6px 0 var(--coral)}
+  #win .dlg{width:100%;margin:auto 0 0;border-width:3px 0 0;border-radius:var(--r-l) var(--r-l) 0 0;box-shadow:0 -6px 0 var(--coral)}
   #win .dlg[open]{animation:win-sheetUp .32s cubic-bezier(.2,.9,.3,1)}
   #win .dlg-in{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
 }
