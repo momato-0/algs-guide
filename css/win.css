@@ -30,7 +30,7 @@
 #win .video-feature{position:relative;display:flex;flex-direction:column;align-items:flex-start;min-height:385px;padding:24px;overflow:hidden;text-align:left;color:var(--paper);background:var(--ink) url(../img/s1-thumb-blur.webp) center/cover no-repeat;border:3px solid var(--ink);border-radius:var(--r-l);isolation:isolate}
 #win .video-copy{position:absolute;top:32%;left:8%;display:block;rotate:-2deg}
 #win .video-copy > span{position:relative;top:-50px;display:block;width:fit-content;margin-bottom:7px;padding:5px 12px;color:var(--ink);background:var(--yellow);font-size:19px;font-weight:800}
-#win .video-copy strong{position:relative;top:-40px;display:block;text-align:right;font-family:var(--f-head);font-size:clamp(2.1rem,4.3vw,4.4rem);font-weight:400;line-height:1.08;letter-spacing:-.06em}
+#win .video-copy strong{position:relative;top:-40px;display:block;font-family:var(--f-head);font-size:clamp(2.1rem,4.3vw,4.4rem);font-weight:400;line-height:1.08;letter-spacing:-.06em}
 #win .video-play{position:absolute;right:12%;bottom:18%;width:88px;height:88px;display:grid;place-items:center;background:var(--coral);border:3px solid var(--paper);border-radius:50% 46% 53% 48%;box-shadow:4px 4px 0 var(--paper);transition:transform .18s var(--ease-out),box-shadow .18s var(--ease-out)}
 #win .video-feature:hover .video-play{transform:rotate(7deg) translate(3px,3px);box-shadow:1px 1px 0 var(--paper)}
 #win .video-play i{display:block;width:0;height:0;margin-left:6px;border-top:12px solid transparent;border-bottom:12px solid transparent;border-left:20px solid var(--paper)}

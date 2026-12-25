@@ -26,7 +26,9 @@
   // スマホはマップが画面の上半分にあるので、文が下半分に入ったところで切りかえる
   const sp = matchMedia("(max-width: 900px)").matches;
   steps.forEach((step, i) => {
-    ScrollTrigger.create({ trigger: step, start: sp ? "top 85%" : "top 60%", end: sp ? "bottom 65%" : "bottom 40%", onToggle: self => { if (self.isActive) setStep(i); } });
+    ScrollTrigger.create({ trigger: step, start: sp ? "top 85%" : "top 60%",
+      // 入ったら自分に、上へ戻ったら1つ前に。End キーなどで一気に飛んでも、最後に通った流派で止まる
+      onEnter: () => setStep(i), onLeaveBack: () => setStep(Math.max(0, i - 1)) });
     // その流派の文が下から真ん中まで来るあいだに、線が引かれていく
     gsap.fromTo(routes[i], { strokeDashoffset: 1 }, { strokeDashoffset: 0, ease: "none",
       scrollTrigger: { trigger: step, start: sp ? "top 100%" : "top 85%", end: sp ? "center 75%" : "center 50%", scrub: true } });
